@@ -17,20 +17,24 @@ jobs:
       - name: Extract source
         run: unzip -o GoogleSettingsHeader-API102.zip -d source
 
+      - name: Fix SDK version
+        run: |
+          sed -i 's/compileSdk = 37/compileSdk = 36/g' source/app/build.gradle.kts
+          sed -i 's/targetSdk = 37/targetSdk = 36/g' source/app/build.gradle.kts
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v4
 
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.7.1'
 
       - name: Install Android SDK
-        run: sdkmanager 'platforms;android-37' 'build-tools;36.0.0'
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
 
       - name: Build APK
         working-directory: source
